@@ -88,7 +88,7 @@ export SECURE_CHANNEL={{ secure_channel }}
 {% if updater_ssh_user_address %}
 ssh {{ updater_ssh_user_address }} "$gRPC_DIR/vpsij-updater $GRPC_SERVER $SECURE_CHANNEL 4"
 {% else %}
-${HOME}/$gRPC_DIR/vpsij-updater $GRPC_SERVER $SECURE_CHANNEL 4
+vpsij-updater 1 $GRPC_SERVER $SECURE_CHANNEL 4
 {% endif %}
 
 {% if pre_execution  %}
@@ -103,7 +103,7 @@ if [ $? -ne 0 ]; then
   {% if updater_ssh_user_address %}
   ssh {{ updater_ssh_user_address }} "$gRPC_DIR/vpsij-updater $GRPC_SERVER $SECURE_CHANNEL 7"
   {% else %}
-  ${HOME}/$gRPC_DIR/vpsij-updater $GRPC_SERVER $SECURE_CHANNEL 7
+  vpsij-updater 1 $GRPC_SERVER $SECURE_CHANNEL 7
   {% endif %}
   exit 0
 fi
@@ -117,11 +117,11 @@ fi
 {% if updater_ssh_user_address %}
 ssh {{ updater_ssh_user_address }} "$gRPC_DIR/vpsij-updater $GRPC_SERVER $SECURE_CHANNEL 5"
 {% else %}
-${HOME}/$gRPC_DIR/vpsij-updater $GRPC_SERVER $SECURE_CHANNEL 5
+vpsij-updater 1 $GRPC_SERVER $SECURE_CHANNEL 5
 {% endif %}
 
 {% if updater_ssh_user_address %}
 ssh {{ updater_ssh_user_address }} "$gRPC_DIR/vpsij-updater $GRPC_SERVER $SECURE_CHANNEL 6"
 {% else %}
-${HOME}/$gRPC_DIR/vpsij-updater $GRPC_SERVER $SECURE_CHANNEL 6
+vpsij-updater 1 $GRPC_SERVER $SECURE_CHANNEL 6
 {% endif %}
