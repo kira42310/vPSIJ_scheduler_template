@@ -84,7 +84,7 @@ export vPSIJ_JOB_STATUS=$vPSIJ_REMOTE_DIR/status
 {% else %}
 export vPSIJ_JOB_STATUS=$vPSIJ_WORKING_DIR/status
 {% endif %}
-{% not no_rpc %}
+{% if grpc_server %}
 export GRPC_SERVER={{ grpc_server }}
 export SECURE_CHANNEL={{ secure_channel }}
 {% endif %}
@@ -95,10 +95,10 @@ export {{ key }}={{ value }}
 {% endfor %}
 {% endif %}
 
-{% if no_rpc %}
-echo "4" > $vPSIJ_JOB_STATUS
-{% else %}
+{% if grpc_server %}
 vpsij-updater $GRPC_SERVER $SECURE_CHANNEL $vPSIJ_JOB_STATUS 4
+{% else %}
+echo "4" > $vPSIJ_JOB_STATUS
 {% endif %}
 
 {% if pre_execution  %}
@@ -110,10 +110,10 @@ vpsij-updater $GRPC_SERVER $SECURE_CHANNEL $vPSIJ_JOB_STATUS 4
 {{ executable }} {% if arguments %} {{ arguments }} {% endif %}
 
 if [ $? -ne 0 ]; then
-  {% if no_rpc %}
-  echo "7" > $vPSIJ_JOB_STATUS
-  {% else %}
+  {% if grpc_server %}
   vpsij-updater $GRPC_SERVER $SECURE_CHANNEL $vPSIJ_JOB_STATUS 7
+  {% else %}
+  echo "7" > $vPSIJ_JOB_STATUS
   {% endif %}
   exit 0
 fi
@@ -124,14 +124,14 @@ fi
 {% endfor %}
 {% endif %}
 
-{% if no_rpc %}
-echo "5" > $vPSIJ_JOB_STATUS
-{% else %}
+{% if grpc_server %}
 vpsij-updater $GRPC_SERVER $SECURE_CHANNEL $vPSIJ_JOB_STATUS 5
+{% else %}
+echo "5" > $vPSIJ_JOB_STATUS
 {% endif %}
 
-{% if no_rpc %}
-echo "6" > $vPSIJ_JOB_STATUS
-{% else %}
+{% if grpc_server %}
 vpsij-updater $GRPC_SERVER $SECURE_CHANNEL $vPSIJ_JOB_STATUS 6
+{% else %}
+echo "6" > $vPSIJ_JOB_STATUS
 {% endif %}
