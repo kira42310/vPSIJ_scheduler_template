@@ -76,10 +76,14 @@ export {{ key }}={{ value }}
 #SBATCH --mem={{ memory }}
 {% endif %}
 
-{% if remote_dir_base %}
-export DATA_DIR={{ remote_dir_base }}/data/
-{% endif %}
 export vPSIJ_WORKING_DIR={{ working_directory }}
+{% if remote_dir_base %}
+export vPSIJ_REMOTE_DIR={{ remote_dir_base }}
+export vPSIJ_REMOTE_DATA_DIR=$vPSIJ_REMOTE_DIR/data/
+export vPSIJ_JOB_STATUS=$vPSIJ_REMOTE_DIR/status
+{% else %}
+export vPSIJ_JOB_STATUS=$vPSIJ_WORKING_DIR/status
+{% endif %}
 {% not no_rpc %}
 export GRPC_SERVER={{ grpc_server }}
 export SECURE_CHANNEL={{ secure_channel }}
@@ -92,9 +96,9 @@ export {{ key }}={{ value }}
 {% endif %}
 
 {% if no_rpc %}
-echo "4" > $vPSIJ_WORKING_DIR/status
+echo "4" > $vPSIJ_JOB_STATUS
 {% else %}
-vpsij-updater $GRPC_SERVER $SECURE_CHANNEL $vPSIJ_WORKING_DIR/status 4
+vpsij-updater $GRPC_SERVER $SECURE_CHANNEL $vPSIJ_JOB_STATUS 4
 {% endif %}
 
 {% if pre_execution  %}
@@ -107,9 +111,9 @@ vpsij-updater $GRPC_SERVER $SECURE_CHANNEL $vPSIJ_WORKING_DIR/status 4
 
 if [ $? -ne 0 ]; then
   {% if no_rpc %}
-  echo "7" > $vPSIJ_WORKING_DIR/status
+  echo "7" > $vPSIJ_JOB_STATUS
   {% else %}
-  vpsij-updater $GRPC_SERVER $SECURE_CHANNEL $vPSIJ_WORKING_DIR/status 7
+  vpsij-updater $GRPC_SERVER $SECURE_CHANNEL $vPSIJ_JOB_STATUS 7
   {% endif %}
   exit 0
 fi
@@ -121,13 +125,13 @@ fi
 {% endif %}
 
 {% if no_rpc %}
-echo "5" > $vPSIJ_WORKING_DIR/status 5
+echo "5" > $vPSIJ_JOB_STATUS
 {% else %}
-vpsij-updater $GRPC_SERVER $SECURE_CHANNEL $vPSIJ_WORKING_DIR/status 5
+vpsij-updater $GRPC_SERVER $SECURE_CHANNEL $vPSIJ_JOB_STATUS 5
 {% endif %}
 
 {% if no_rpc %}
-echo "6" > $vPSIJ_WORKING_DIR/status
+echo "6" > $vPSIJ_JOB_STATUS
 {% else %}
-vpsij-updater $GRPC_SERVER $SECURE_CHANNEL $vPSIJ_WORKING_DIR/status 6
+vpsij-updater $GRPC_SERVER $SECURE_CHANNEL $vPSIJ_JOB_STATUS 6
 {% endif %}
