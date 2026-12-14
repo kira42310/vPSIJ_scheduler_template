@@ -34,11 +34,14 @@
 export OMP_NUM_THREADS={{ cpu_cores_per_process }}
 {% endif %}
 
-export vPSIJUTIL_DIR=vPSIJ_util
-export gRPC_DIR=${vPSIJUTIL_DIR}/grpc
-export PYTHONPATH=${PYTHONPATH}:${gRPC_DIR}
+{% if remote_dir_base %}
+export DATA_DIR={{ remote_dir_base }}/data/
+{% endif %}
+export vPSIJ_WORKING_DIR={{ working_directory }}
+{% not no_rpc %}
 export GRPC_SERVER={{ grpc_server }}
 export SECURE_CHANNEL={{ secure_channel }}
+{% endif %}
 
 {% if environments %}
 {% for key, value in environments.items() %}
@@ -46,10 +49,10 @@ export {{ key }}={{ value }}
 {% endfor %}
 {% endif %}
 
-{% if updater_ssh_user_address %}
-ssh {{ updater_ssh_user_address }} "$gRPC_DIR/vpsij-updater $GRPC_SERVER $SECURE_CHANNEL 4"
+{% if no_rpc %}
+echo "4" > $vPSIJ_WORKING_DIR/status
 {% else %}
-vpsij-updater 1 $GRPC_SERVER $SECURE_CHANNEL 4
+vpsij-updater $GRPC_SERVER $SECURE_CHANNEL $vPSIJ_WORKING_DIR/status 4
 {% endif %}
 
 {% if pre_execution  %}
@@ -58,13 +61,13 @@ vpsij-updater 1 $GRPC_SERVER $SECURE_CHANNEL 4
 {% endfor %}
 {% endif %}
 
-{{ executable }} {% if arguments %}{{ arguments }}{% endif %}
+{{ executable }} {% if arguments %} {{ arguments }} {% endif %}
 
 if [ $? -ne 0 ]; then
-  {% if updater_ssh_user_address %}
-  ssh {{ updater_ssh_user_address }} "$gRPC_DIR/vpsij-updater $GRPC_SERVER $SECURE_CHANNEL 7"
+  {% if no_rpc %}
+  echo "7" > $vPSIJ_WORKING_DIR/status
   {% else %}
-  vpsij-updater 1 $GRPC_SERVER $SECURE_CHANNEL 7
+  vpsij-updater $GRPC_SERVER $SECURE_CHANNEL $vPSIJ_WORKING_DIR/status 7
   {% endif %}
   exit 0
 fi
@@ -75,14 +78,14 @@ fi
 {% endfor %}
 {% endif %}
 
-{% if updater_ssh_user_address %}
-ssh {{ updater_ssh_user_address }} "$gRPC_DIR/vpsij-updater $GRPC_SERVER $SECURE_CHANNEL 5"
+{% if no_rpc %}
+echo "5" > $vPSIJ_WORKING_DIR/status 5
 {% else %}
-vpsij-updater 1 $GRPC_SERVER $SECURE_CHANNEL 5
+vpsij-updater $GRPC_SERVER $SECURE_CHANNEL $vPSIJ_WORKING_DIR/status 5
 {% endif %}
 
-{% if updater_ssh_user_address %}
-ssh {{ updater_ssh_user_address }} "$gRPC_DIR/vpsij-updater $GRPC_SERVER $SECURE_CHANNEL 6"
+{% if no_rpc %}
+echo "6" > $vPSIJ_WORKING_DIR/status
 {% else %}
-vpsij-updater 1 $GRPC_SERVER $SECURE_CHANNEL 6
+vpsij-updater $GRPC_SERVER $SECURE_CHANNEL $vPSIJ_WORKING_DIR/status 6
 {% endif %}
