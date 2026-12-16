@@ -47,6 +47,7 @@
 #SBATCH {{ value }}
 {% endfor %}
 {% endif %}
+#SBATCH --export=NONE
 #SBATCH -e /dev/null
 #SBATCH -o /dev/null
 
