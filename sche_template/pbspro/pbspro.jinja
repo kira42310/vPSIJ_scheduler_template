@@ -2,7 +2,7 @@
 
 {% if name %}
 #PBS -N="{{ name }}"
-{% endif}
+{% endif %}
 
 {% if node_count %}
 #PBS -l select={{ node_count }}{% if cores_per_node %}:ncpus={{ corees_per_node }}{% endif %}{% if process_per_node %}:mpirocs={{ process_per_node }}{% endif %}{% if memory %}:mem={{ memory }}{% endif %}
