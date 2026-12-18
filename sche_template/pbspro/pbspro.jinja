@@ -1,7 +1,7 @@
 #!/bin/bash
 
 {% if name %}
-#PBS -N="{{ name }}"
+#PBS -N={{ name }}
 {% endif %}
 
 {% if node_count %}
@@ -10,7 +10,6 @@
 
 {% if exclusive_node_use %}
 #PBS -l place=scatter:exclhost
-#SBATCH --exclusive
 {% else %}
 #PBS -l place=scatter:shared
 {% endif %}
@@ -40,41 +39,8 @@
 {% endfor %}
 {% endif %}
 
-
 #PBS -e /dev/null
 #PBS -o /dev/null
-
-{% if environments %}
-{% for key, value in environments.items() %}
-export {{ key }}={{ value }}
-{% endfor %}
-{% endif %}
-
-
-#!/bin/bash
-
-{% if name %}
-#SBATCH --job-name="{{ name }}"
-{% endif %}
-{% if directory %}
-#SBATCH --chdir="{{ directory }}"
-{% endif %}
-
-{% if node_count %}
-#SBATCH --nodes={{ node_count }}
-{% endif %}
-{% if process_count %}
-#SBATCH --ntasks={{ process_count }}
-{% endif %}
-{% if process_per_node %}
-#SBATCH --ntasks-per-node={{ process_per_node }}
-{% endif %}
-{% if cpu_cores_per_process %}
-#SBATCH --cpus-per-task={{ cpu_cores_per_process }}
-{% endif %}
-{% if memory %}
-#SBATCH --mem={{ memory }}
-{% endif %}
 
 export vPSIJ_WORKING_DIR={{ working_directory }}
 {% if remote_dir_base %}
